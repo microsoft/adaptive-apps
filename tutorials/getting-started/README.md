@@ -35,6 +35,10 @@ export AKS_OIDC_ISSUER=$(az aks show \
       -o tsv)
 ```
 
+If your target is Azure Arc, no extra environment variables are needed here.
+Follow [`common/prepare-arc.md`](../common/prepare-arc.md) to connect your cluster
+first; it defines its own `ARC_CLUSTER`, `RESOURCE_GROUP`, and `AZURE_LOCATION`.
+
 | Portfolio | Identity | Service mesh (Istio) | Observability | Governance (OPA) | On-cluster AI (Kaito) |
 | --- | :-: | :-: | :-: | :-: | :-: |
 | `min` | ✓ | ✗ | ✗ | ✗ | ✗ |
@@ -69,7 +73,7 @@ the portfolio chart is running, and OIDC env vars are exported". Pick **one**:
    | `k3s` | yes (k3d) | one-command end-to-end on your workstation |
    | `k8s` | no | bring-your-own standard Kubernetes (local or on cloud) |
    | `aks` | no | adds the managed-Istio helm overrides |
-   | `arc` | no | passthrough — standard kubectl context |
+   | `arc` | no | passthrough — standard kubectl context. Connect the cluster to Azure Arc first: [`common/prepare-arc.md`](../common/prepare-arc.md) |
    | `azure-local` | no | passthrough — standard kubectl context |
 
 3. Run:
@@ -367,6 +371,9 @@ kubectl delete namespace $NAMESPACE
 # Local k3s only (uses the `k3s` cluster name created by `--platform k3s`):
 k3d cluster delete k3s
 ```
+
+Azure Arc only: to also disconnect the cluster from Azure, see the
+[clean up section](../common/prepare-arc.md#clean-up) of `prepare-arc.md`.
 
 ---
 
